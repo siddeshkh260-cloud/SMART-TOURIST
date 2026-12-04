@@ -176,6 +176,11 @@
       gap: 0.6rem;
     }
 
+    .host-btn-label { display: none; }
+    @media (min-width: 640px) {
+      .host-btn-label { display: inline; }
+    }
+
     /* Language Switcher Button */
     .lang-toggle-btn {
       background: var(--gray-100);
@@ -1162,7 +1167,7 @@
                 <i data-lucide="compass" style={{ width: 16, height: 16 }}></i> {lang === 'hi' ? 'पर्यटन स्थल' : 'Destinations'}
               </button>
               <button className={`nav-btn ${activeTab === 'itinerary' ? 'active' : ''}`} onClick={() => setActiveTab('itinerary')}>
-                <i data-lucide="calendar" style={{ width: 16, height: 16 }}></i> {lang === 'hi' ? 'यात्रा सर्किट' : 'AI Circuits'}
+                <i data-lucide="calendar" style={{ width: 16, height: 16 }}></i> {lang === 'hi' ? 'यात्रा सर्किट' : 'Smart Circuits'}
               </button>
               <button className={`nav-btn ${activeTab === 'crafts' ? 'active' : ''}`} onClick={() => setActiveTab('crafts')}>
                 <i data-lucide="shopping-bag" style={{ width: 16, height: 16 }}></i> {lang === 'hi' ? 'हस्तशिल्प' : 'GI Crafts'}
@@ -1189,7 +1194,7 @@
               {/* Host Submission Button */}
               <button className="btn-main btn-sm" onClick={() => setIsAddListingOpen(true)}>
                 <i data-lucide="plus-circle" style={{ width: 14, height: 14 }}></i>
-                <span style={{ display: 'none' }} className="d-sm-inline">{lang === 'hi' ? 'स्थान जोड़ें' : 'Host Entry'}</span>
+                <span className="host-btn-label">{lang === 'hi' ? 'स्थान जोड़ें' : 'Host Entry'}</span>
               </button>
             </div>
           </header>
@@ -1373,7 +1378,15 @@
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
                   <div className="form-row">
                     <label>{lang === 'hi' ? 'अवधि' : 'Duration'}</label>
-                    <select value={circuitDays} onChange={(e) => setCircuitDays(e.target.value)}>
+                    <select
+                      value={circuitDays}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setCircuitDays(val);
+                        const tpl = circuitTemplates[circuitTheme] || circuitTemplates.rajasthan;
+                        setGeneratedCircuit(tpl.slice(0, parseInt(val, 10) || 3));
+                      }}
+                    >
                       <option value="1">1 Day (Quick Immersion)</option>
                       <option value="2">2 Days (State Weekend Trail)</option>
                       <option value="3">3 Days (Deep Cultural Circuit)</option>
@@ -1381,7 +1394,15 @@
                   </div>
                   <div className="form-row">
                     <label>{lang === 'hi' ? 'पर्यटन सर्किट' : 'Circuit Theme'}</label>
-                    <select value={circuitTheme} onChange={(e) => setCircuitTheme(e.target.value)}>
+                    <select
+                      value={circuitTheme}
+                      onChange={(e) => {
+                        const theme = e.target.value;
+                        setCircuitTheme(theme);
+                        const tpl = circuitTemplates[theme] || circuitTemplates.rajasthan;
+                        setGeneratedCircuit(tpl.slice(0, parseInt(circuitDays, 10) || 3));
+                      }}
+                    >
                       <option value="rajasthan">Rajasthan Royal Heritage & Desert Trail</option>
                       <option value="kerala">Kerala Backwaters & High-Altitude Tea Estates</option>
                       <option value="himalayas">Himachal, Uttarakhand & Ladakh Mountain Rivers</option>
