@@ -1213,7 +1213,7 @@ window.initialProducts = [
     "maker": "Srinagar Valley Artisans Guild",
     "price": 8500,
     "category": "craft",
-    "image": "https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=600&q=80",
+    "image": "https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?w=600&q=80",
     "desc": "Hand-woven from Changthangi goat wool with traditional Sozni embroidery."
   },
   {
@@ -1260,6 +1260,96 @@ window.initialProducts = [
     "category": "food",
     "image": "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?w=600&q=80",
     "desc": "Sun-dried high-piperine Tellicherry black pepper with intense citrus notes."
+  },
+  {
+    "id": "prod_7",
+    "name": "Channapatna GI Lacquer Wooden Toy Set (6 Pieces)",
+    "maker": "Channapatna Toy Artisans Guild, Karnataka",
+    "price": 890,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80",
+    "desc": "Hand-turned ivory-wood traditional toys finished with 100% natural vegetable dyes and beeswax."
+  },
+  {
+    "id": "prod_8",
+    "name": "Coorg Shade-Grown Peaberry Arabica Coffee (500g)",
+    "maker": "Kodagu Planters Cooperative, Karnataka",
+    "price": 780,
+    "category": "food",
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80",
+    "desc": "Single-estate medium-dark roast Arabica grown under silver oak and cardamom canopy in Coorg."
+  },
+  {
+    "id": "prod_9",
+    "name": "Mysore Pure Mulberry Silk Zari Stole",
+    "maker": "Karnataka Silk Weavers Society, Mysore",
+    "price": 4600,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=600&q=80",
+    "desc": "Lustrous GI-tagged pure mulberry silk woven with authentic gold-dipped silver zari borders."
+  },
+  {
+    "id": "prod_10",
+    "name": "Banarasi Handloom Katan Silk Brocade Dupatta",
+    "maker": "Varanasi Bunkar Samiti, Uttar Pradesh",
+    "price": 5400,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80",
+    "desc": "Woven on traditional pit-looms with intricate Kadwa floral motifs and pure silk warp."
+  },
+  {
+    "id": "prod_11",
+    "name": "Madhubani Mithila Hand-Painted Folk Canvas",
+    "maker": "Ranti Village Women Collective, Bihar",
+    "price": 1950,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600&q=80",
+    "desc": "Original natural-pigment Mithila painting created using bamboo nibs and handmade paper."
+  },
+  {
+    "id": "prod_12",
+    "name": "Pochampally Ikat Handloom Cushion Covers (Set of 2)",
+    "maker": "Bhoodan Pochampally Weavers, Telangana",
+    "price": 1350,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=600&q=80",
+    "desc": "Geometric double-ikat resist-dyed cotton weave crafted in a UNWTO Best Tourism Village."
+  },
+  {
+    "id": "prod_13",
+    "name": "Bastar Dhokra Lost-Wax Bell Metal Sculpture",
+    "maker": "Kondagaon Tribal Metal Guild, Chhattisgarh",
+    "price": 2200,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600&q=80",
+    "desc": "4,000-year-old lost-wax brass casting technique depicting tribal folklore and woodland motifs."
+  },
+  {
+    "id": "prod_14",
+    "name": "Assam Muga Golden Silk & Bamboo Tea Caddy",
+    "maker": "Sualkuchi Silk Heritage Looms, Assam",
+    "price": 3800,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=600&q=80",
+    "desc": "Naturally shimmering golden Muga silk paired with hand-braided Assam cane gift packaging."
+  },
+  {
+    "id": "prod_15",
+    "name": "Pampore GI-Tagged Mongra Kashmiri Saffron (2g)",
+    "maker": "Pampore Saffron Growers Guild, J&K",
+    "price": 1150,
+    "category": "food",
+    "image": "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&q=80",
+    "desc": "Pure crimson Crocus sativus stigmas hand-harvested at 1,600m altitude in Pampore."
+  },
+  {
+    "id": "prod_16",
+    "name": "Raghurajpur Pattachitra Palm-Leaf Scroll Art",
+    "maker": "Raghurajpur Chitrakar Guild, Odisha",
+    "price": 1750,
+    "category": "craft",
+    "image": "https://images.unsplash.com/photo-1513519245088-029295015ca6?w=600&q=80",
+    "desc": "Etched palm-leaf and tussar cloth scroll painted with conch-shell white and mineral pigments."
   }
 ];
 
