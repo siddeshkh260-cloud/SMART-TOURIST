@@ -480,6 +480,14 @@
     async function initAdminData() {
       if (typeof lucide !== 'undefined') lucide.createIcons();
       initCharts();
+
+      // Load cached approvals if offline
+      try {
+        const cached = JSON.parse(localStorage.getItem('tm_admin_approvals') || 'null');
+        if (Array.isArray(cached) && cached.length) {
+          approvalsData = cached;
+        }
+      } catch(e) {}
       renderApprovals();
 
       // Attempt to load live backend data
@@ -487,6 +495,9 @@
         const res = await fetch('/api/admin/stats');
         if (res.ok) {
           const stats = await res.json();
+          if (stats.annualGdpImpact) document.getElementById('annualGdpText').innerText = stats.annualGdpImpact;
+          if (stats.certifiedHosts) document.getElementById('certifiedHostsText').innerText = `${stats.certifiedHosts.toLocaleString('en-IN')} Verified`;
+          if (stats.activePassesIssued) document.getElementById('activePassesText').innerText = `${stats.activePassesIssued.toLocaleString('en-IN')} Issued`;
           if (stats.recentApprovals && stats.recentApprovals.length) {
             approvalsData = stats.recentApprovals;
             renderApprovals();
@@ -527,6 +538,12 @@
       if (item) {
         item.status = 'Approved';
         renderApprovals();
+        try { localStorage.setItem('tm_admin_approvals', JSON.stringify(approvalsData)); } catch(e) {}
+        try {
+          if (window.db && window.fsDoc && window.fsSetDoc) {
+            await window.fsSetDoc(window.fsDoc(window.db, 'approvals', id), item, { merge: true });
+          }
+        } catch(e) {}
         try {
           await fetch('/api/admin/approve/' + id, { method: 'POST' });
         } catch(e) {}

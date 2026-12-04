@@ -792,15 +792,189 @@
       }
     };
 
+    // CIRCUIT TEMPLATES BY REGION
+    const circuitTemplates = {
+      rajasthan: [
+        {
+          dayEn: 'Day 1: Jaipur Royal Forts & Blue Pottery',
+          dayHi: 'दिवस 1: जयपुर शाही किले और ब्लू पॉटरी',
+          stops: [
+            { time: '08:30 AM', title: 'Amber Fort & Jal Mahal Heritage Walk', desc: 'Explore Maota Lake and Sheesh Mahal with a certified Pink City historian.' },
+            { time: '02:00 PM', title: 'Jaipur Blue Pottery Master Artisan Workshop', desc: 'Shape ground quartz clay plates with master artisans without a potter’s wheel.' },
+            { time: '06:30 PM', title: 'Chokhi Dhani Village & Dal Baati Feast', desc: 'Traditional Rajasthani folk music, Kalbelia dance, and woodfire thali.' }
+          ]
+        },
+        {
+          dayEn: 'Day 2: Jodhpur Blue City & Mehrangarh',
+          dayHi: 'दिवस 2: जोधपुर ब्लू सिटी और मेहरानगढ़',
+          stops: [
+            { time: '09:00 AM', title: 'Mehrangarh Fort Ramparts & Museum', desc: 'Panoramic views over the indigo houses of old Jodhpur.' },
+            { time: '01:30 PM', title: 'Navchokiya Alley & Mirchi Vada Trail', desc: 'Walk through historic Brahmin blue alleys and sample spice-market snacks.' },
+            { time: '06:00 PM', title: 'Toorji Ka Jhalra Stepwell Sunset', desc: 'Relax at the restored 18th-century sandstone stepwell.' }
+          ]
+        },
+        {
+          dayEn: 'Day 3: Jaisalmer Thar Desert & Sam Dunes',
+          dayHi: 'दिवस 3: जैसलमेर थार रेगिस्तान और सम ड्यून्स',
+          stops: [
+            { time: '09:30 AM', title: 'Sonar Quila (Living Golden Fort) Walk', desc: 'Visit Patwon Ki Haveli and ancient sandstone Jain temples.' },
+            { time: '04:30 PM', title: 'Sam Sand Dunes Camel Safari', desc: 'Sunset camel ride across golden Thar desert ridges.' },
+            { time: '08:00 PM', title: 'Desert Swiss Tent & Stargazing', desc: 'Sleep under clear desert skies with Manganiyar folk ballads.' }
+          ]
+        }
+      ],
+      kerala: [
+        {
+          dayEn: 'Day 1: Alleppey Backwaters & Kettuvallam Cruise',
+          dayHi: 'दिवस 1: अलेप्पी बैकवाटर्स और हाउसबोट क्रूज',
+          stops: [
+            { time: '11:00 AM', title: 'Solar Houseboat Embarkation at Vembanad', desc: 'Glide past emerald paddy fields and coconut-lined canals.' },
+            { time: '01:30 PM', title: 'Karimeen Pollichathu Traditional Lunch', desc: 'Banana-leaf roasted pearl spot fish prepared fresh onboard.' },
+            { time: '04:30 PM', title: 'Village Canoe Paddle & Coir Spinning', desc: 'Explore narrow toddy-palm waterways with local boatmen.' }
+          ]
+        },
+        {
+          dayEn: 'Day 2: Munnar Tea Hills & Spice Plantations',
+          dayHi: 'दिवस 2: मुन्नार चाय बागान और मसाला ट्रेक',
+          stops: [
+            { time: '07:30 AM', title: 'Eravikulam Shola & Nilgiri Tahr Trail', desc: 'Mist-draped Western Ghats trek through high-altitude grasslands.' },
+            { time: '11:30 AM', title: 'Lockhart Tea Estate Tasting', desc: 'Learn orthodox tea plucking and sip single-origin Nilgiri brews.' },
+            { time: '04:00 PM', title: 'Cardamom & Black Pepper Spice Walk', desc: 'Guided walk through organic heirloom spice farms.' }
+          ]
+        },
+        {
+          dayEn: 'Day 3: Fort Kochi Heritage & Kathakali',
+          dayHi: 'दिवस 3: फोर्ट कोच्चि विरासत और कथकली',
+          stops: [
+            { time: '09:00 AM', title: 'Chinese Fishing Nets & Mattancherry Palace', desc: 'Discover 500-year-old spice-trade architecture and Jew Town.' },
+            { time: '02:00 PM', title: 'Kumbalanghi Model Eco-Village', desc: 'Crab farming and mangrove kayaking with local families.' },
+            { time: '06:30 PM', title: 'Kathakali Classical Dance Performance', desc: 'Witness traditional green-room makeup and expressive storytelling.' }
+          ]
+        }
+      ],
+      himalayas: [
+        {
+          dayEn: 'Day 1: Rishikesh Ganga Aarti & Himalayan Foothills',
+          dayHi: 'दिवस 1: ऋषिकेश गंगा आरती और हिमालय की तलहटी',
+          stops: [
+            { time: '07:00 AM', title: 'Sunrise Yoga by Sacred Ganga Ghats', desc: 'Guided pranayama and meditation overlooking emerald river rapids.' },
+            { time: '11:00 AM', title: 'Shivpuri Eco-Rafting Expedition', desc: 'Navigate Grade II–III Himalayan rapids with certified river guides.' },
+            { time: '06:15 PM', title: 'Triveni Ghat Evening Maha Aarti', desc: 'Floating diyas and Vedic chants along the riverbank.' }
+          ]
+        },
+        {
+          dayEn: 'Day 2: Spiti & Kullu Apple Orchard Homestay',
+          dayHi: 'दिवस 2: कुल्लू सेब बागान और हिमालयी होमस्टे',
+          stops: [
+            { time: '09:00 AM', title: 'Kathkuni Timber & Stone Village Walk', desc: 'Explore earthquake-resilient Himalayan architecture in Naggar.' },
+            { time: '01:00 PM', title: 'Himachali Siddu & Rajma Madra Lunch', desc: 'Warm fermented wheat buns served with walnut chutney and ghee.' },
+            { time: '04:30 PM', title: 'Deodar Cedar Forest Ridge Trail', desc: 'Guided nature walk through fragrant alpine pine groves.' }
+          ]
+        },
+        {
+          dayEn: 'Day 3: Ladakh High-Altitude Monastery Trail',
+          dayHi: 'दिवस 3: लद्दाख मठ और पैंगोंग झील सर्किट',
+          stops: [
+            { time: '08:00 AM', title: 'Thiksey Monastery Morning Prayers', desc: 'Listen to monks chanting amidst snow-dusted Indus Valley peaks.' },
+            { time: '01:00 PM', title: 'Ladakhi Thukpa & Apricot Tea', desc: 'Traditional mud-brick kitchen meal with a local family.' },
+            { time: '05:00 PM', title: 'Shanti Stupa Sunset Panorama', desc: 'Golden hour views over Leh town and Stok Kangri range.' }
+          ]
+        }
+      ],
+      south: [
+        {
+          dayEn: 'Day 1: Hampi Vijayanagara Stone Chariots',
+          dayHi: 'दिवस 1: हम्पी विजयनगर मंदिर और शिला रथ',
+          stops: [
+            { time: '06:30 AM', title: 'Matanga Hill Sunrise over Boulder Ruins', desc: 'Panoramic dawn over the Tungabhadra river valley.' },
+            { time: '10:00 AM', title: 'Vittala Temple & Musical Pillars Walk', desc: 'Explore UNESCO-listed granite carvings with local historians.' },
+            { time: '05:00 PM', title: 'Sanapur Coracle River Ride', desc: 'Spin across calm river waters in traditional round bamboo boats.' }
+          ]
+        },
+        {
+          dayEn: 'Day 2: Coorg Coffee Estates & Kodava Cuisine',
+          dayHi: 'दिवस 2: कूर्ग कॉफी बागान और कोडवा व्यंजन',
+          stops: [
+            { time: '08:30 AM', title: 'Shade-Grown Arabica Estate Walk', desc: 'Learn bean-to-cup roasting amidst misty Western Ghats hills.' },
+            { time: '01:00 PM', title: 'Authentic Kodava Pandi & Bamboo Shoot Meal', desc: 'Farm-fresh lunch hosted by a Coorg planter family.' },
+            { time: '04:30 PM', title: 'Abbey Falls & Raja’s Seat Sunset', desc: 'Overlook rolling green valleys of Kodagu.' }
+          ]
+        },
+        {
+          dayEn: 'Day 3: Mahabalipuram Shore Temples & Chettinad',
+          dayHi: 'दिवस 3: महाबलीपुरम तटीय मंदिर और चेट्टीनाड',
+          stops: [
+            { time: '07:00 AM', title: 'Shore Temple & Pancha Rathas Dawn Tour', desc: 'Pallava-era monolithic rock-cut temples beside the Bay of Bengal.' },
+            { time: '11:30 AM', title: 'Stone-Carving Artisan Guild Visit', desc: 'Watch fifth-generation granite sculptors at work.' },
+            { time: '06:00 PM', title: 'Chettinad Athangudi Tile & Spice Dinner', desc: 'Handmade geometric floor tiles and aromatic filter coffee.' }
+          ]
+        }
+      ],
+      northeast: [
+        {
+          dayEn: 'Day 1: Meghalaya Living Root Bridges & Dawki',
+          dayHi: 'दिवस 1: मेघालय लिविंग रूट ब्रिज और दावकी',
+          stops: [
+            { time: '08:00 AM', title: 'Nongriat Double-Decker Root Bridge Trek', desc: 'Cross centuries-old interwoven Ficus elastica bridges in Cherrapunji.' },
+            { time: '02:00 PM', title: 'Umngot Crystal River Kayaking', desc: 'Paddle over transparent emerald waters at Dawki.' },
+            { time: '05:30 PM', title: 'Mawlynnong Cleanest Village Bamboo Stay', desc: 'Evening bamboo sky-walk and Khasi home-cooked dinner.' }
+          ]
+        },
+        {
+          dayEn: 'Day 2: Assam Majuli Island & Satra Masks',
+          dayHi: 'दिवस 2: असम माजुली द्वीप और सत्रा मुखौटा कला',
+          stops: [
+            { time: '08:30 AM', title: 'Brahmaputra Ferry to Majuli', desc: 'Cross the mighty river to the world’s largest river island.' },
+            { time: '11:30 AM', title: 'Samaguri Satra Bamboo Mask Workshop', desc: 'Craft traditional Neo-Vaishnavite theatre masks.' },
+            { time: '05:00 PM', title: 'Mising Tribal Chang-Ghar Sunset', desc: 'Traditional weaving and riverside folk songs.' }
+          ]
+        },
+        {
+          dayEn: 'Day 3: Manipur Loktak Lake & Nagaland Dzukou',
+          dayHi: 'दिवस 3: मणिपुर लोकतक झील और नागालैंड विरासत',
+          stops: [
+            { time: '07:00 AM', title: 'Loktak Floating Phumdi Sunrise Canoe', desc: 'Spot rare Sangai deer at Keibul Lamjao National Park.' },
+            { time: '01:00 PM', title: 'Kisama Naga Heritage Village Tour', desc: 'Explore traditional Morung tribal halls and bamboo crafts.' },
+            { time: '06:00 PM', title: 'Smoked Bamboo & Organic Black Rice Feast', desc: 'Authentic Northeastern culinary finale.' }
+          ]
+        }
+      ]
+    };
+
     function App() {
       const [lang, setLang] = useState('en');
       const t = i18n[lang];
 
       const [activeTab, setActiveTab] = useState('explore');
-      const [places, setPlaces] = useState(window.initialPlaces || []);
+      const [places, setPlaces] = useState(() => {
+        try {
+          const savedCustom = JSON.parse(localStorage.getItem('tm_custom_places') || '[]');
+          return [...savedCustom, ...(window.initialPlaces || [])];
+        } catch(e) {
+          return window.initialPlaces || [];
+        }
+      });
       const [products, setProducts] = useState(window.initialProducts || []);
-      const [bookings, setBookings] = useState(window.initialBookings || []);
-      const [cart, setCart] = useState([]);
+      const [bookings, setBookings] = useState(() => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('tm_bookings') || 'null');
+          return Array.isArray(saved) ? saved : (window.initialBookings || []);
+        } catch(e) {
+          return window.initialBookings || [];
+        }
+      });
+      const [cart, setCart] = useState(() => {
+        try {
+          return JSON.parse(localStorage.getItem('tm_cart') || '[]');
+        } catch(e) {
+          return [];
+        }
+      });
+
+      // Smart Circuit State
+      const [circuitDays, setCircuitDays] = useState('3');
+      const [circuitTheme, setCircuitTheme] = useState('rajasthan');
+      const [generatedCircuit, setGeneratedCircuit] = useState(circuitTemplates.rajasthan);
 
       // Filters
       const [searchQuery, setSearchQuery] = useState('');
@@ -815,6 +989,15 @@
       const [isAddListingOpen, setIsAddListingOpen] = useState(false);
       const [toastMsg, setToastMsg] = useState('');
 
+      // Persist cart & bookings locally for offline/static reliability
+      useEffect(() => {
+        try { localStorage.setItem('tm_cart', JSON.stringify(cart)); } catch(e) {}
+      }, [cart]);
+
+      useEffect(() => {
+        try { localStorage.setItem('tm_bookings', JSON.stringify(bookings)); } catch(e) {}
+      }, [bookings]);
+
       // Fetch live data from backend server if running
       useEffect(() => {
         async function fetchLivePlaces() {
@@ -828,7 +1011,19 @@
             }
           } catch(e) {}
         }
+        async function fetchLiveBookings() {
+          try {
+            const res = await fetch('/api/bookings');
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data) && data.length) {
+                setBookings(data);
+              }
+            }
+          } catch(e) {}
+        }
         fetchLivePlaces();
+        fetchLiveBookings();
       }, []);
 
       // Re-trigger Lucide icons on view change
@@ -1043,7 +1238,15 @@
                     </select>
                   </div>
                   <div>
-                    <button className="btn-main" style={{ width: '100%', height: '100%', justifyContent: 'center' }}>
+                    <button
+                      type="button"
+                      className="btn-main"
+                      style={{ width: '100%', height: '100%', justifyContent: 'center' }}
+                      onClick={() => {
+                        const grid = document.getElementById('destinations-grid');
+                        if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }}
+                    >
                       <i data-lucide="filter" style={{ width: 16, height: 16 }}></i> {t.filterPlaces}
                     </button>
                   </div>
@@ -1064,13 +1267,41 @@
               </div>
 
               {/* Grid Content */}
-              <div className="main-wrap">
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
+              <div className="main-wrap" id="destinations-grid">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#475569' }}>
                     {t.showing} {filteredPlaces.length} {t.destinations}
                   </span>
+                  {(searchQuery || selectedState !== 'all' || selectedBudget !== 'all' || selectedCategory !== 'all') && (
+                    <button
+                      className="btn-outline btn-sm"
+                      onClick={() => {
+                        setSearchQuery('');
+                        setSelectedState('all');
+                        setSelectedBudget('all');
+                        setSelectedCategory('all');
+                      }}
+                    >
+                      <i data-lucide="rotate-ccw" style={{ width: 13, height: 13 }}></i> {lang === 'hi' ? 'फ़िल्टर रीसेट करें' : 'Reset Filters'}
+                    </button>
+                  )}
                 </div>
 
+                {filteredPlaces.length === 0 ? (
+                  <div style={{ textAlign: 'center', padding: '3rem 1rem', background: 'white', borderRadius: 16, border: '1px dashed #cbd5e1' }}>
+                    <i data-lucide="map-pin-off" style={{ width: 40, height: 40, color: '#94a3b8', marginBottom: '0.75rem' }}></i>
+                    <h3 style={{ marginBottom: '0.35rem' }}>{lang === 'hi' ? 'कोई स्थान नहीं मिला' : 'No matching destinations found'}</h3>
+                    <p style={{ color: '#64748b', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                      {lang === 'hi' ? 'कृपया अन्य राज्य या बजट चुनें।' : 'Try clearing your search or selecting a different state or budget.'}
+                    </p>
+                    <button
+                      className="btn-main btn-sm"
+                      onClick={() => { setSearchQuery(''); setSelectedState('all'); setSelectedBudget('all'); setSelectedCategory('all'); }}
+                    >
+                      {lang === 'hi' ? 'सभी स्थान दिखाएं' : 'Show All Destinations'}
+                    </button>
+                  </div>
+                ) : (
                 <div className="dest-grid">
                   {filteredPlaces.map(biz => (
                     <div key={biz.id} className="dest-card">
@@ -1105,6 +1336,7 @@
                     </div>
                   ))}
                 </div>
+                )}
 
                 {/* Macro Impact Banner */}
                 <div className="impact-box">
@@ -1141,7 +1373,7 @@
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1rem' }}>
                   <div className="form-row">
                     <label>{lang === 'hi' ? 'अवधि' : 'Duration'}</label>
-                    <select id="itineraryDays">
+                    <select value={circuitDays} onChange={(e) => setCircuitDays(e.target.value)}>
                       <option value="1">1 Day (Quick Immersion)</option>
                       <option value="2">2 Days (State Weekend Trail)</option>
                       <option value="3">3 Days (Deep Cultural Circuit)</option>
@@ -1149,41 +1381,45 @@
                   </div>
                   <div className="form-row">
                     <label>{lang === 'hi' ? 'पर्यटन सर्किट' : 'Circuit Theme'}</label>
-                    <select id="itineraryTheme">
+                    <select value={circuitTheme} onChange={(e) => setCircuitTheme(e.target.value)}>
                       <option value="rajasthan">Rajasthan Royal Heritage & Desert Trail</option>
                       <option value="kerala">Kerala Backwaters & High-Altitude Tea Estates</option>
-                      <option value="himalayas">Himachal & Uttarakhand Mountain Rivers</option>
+                      <option value="himalayas">Himachal, Uttarakhand & Ladakh Mountain Rivers</option>
                       <option value="south">South India Temples & Coffee Plantations</option>
+                      <option value="northeast">Northeast Root Bridges, Majuli & Loktak</option>
                     </select>
                   </div>
                 </div>
-                <button className="btn-main" style={{ width: '100%', justifyContent: 'center' }} onClick={() => showToast(lang === 'hi' ? 'स्मार्ट यात्रा सर्किट तैयार किया गया!' : 'Smart Indian Circuit Itinerary Generated!')}>
+                <button
+                  className="btn-main"
+                  style={{ width: '100%', justifyContent: 'center' }}
+                  onClick={() => {
+                    const daysCount = parseInt(circuitDays, 10) || 3;
+                    const template = circuitTemplates[circuitTheme] || circuitTemplates.rajasthan;
+                    setGeneratedCircuit(template.slice(0, daysCount));
+                    showToast(lang === 'hi' ? `${daysCount}-दिवसीय स्मार्ट यात्रा सर्किट तैयार!` : `${daysCount}-Day Smart Indian Circuit Generated!`);
+                  }}
+                >
                   <i data-lucide="sparkles" style={{ width: 16, height: 16 }}></i> {t.generateCircuit}
                 </button>
               </div>
 
-              <div style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: 16, padding: '1.5rem', marginBottom: '1.5rem' }}>
-                <h3 style={{ fontSize: '1.15rem', color: '#047857', marginBottom: '1rem' }}>
-                  {lang === 'hi' ? 'दिवस १: प्रामाणिक विरासत और शिल्पकला' : 'Day 1: Royal Heritage & Native Artisan Immersion'}
-                </h3>
-                <div style={{ paddingLeft: '1rem', borderLeft: '2px solid #10b981' }}>
-                  <div style={{ marginBottom: '1rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>08:30 AM</span>
-                    <h4 style={{ fontSize: '1rem' }}>Subah-e-Banaras Sunrise Boat & Silk Karkhana</h4>
-                    <p style={{ fontSize: '0.82rem', color: '#64748b' }}>Morning wooden rowing boat along sacred stone ghats, followed by real gold zari pit-looms.</p>
-                  </div>
-                  <div style={{ marginBottom: '1rem' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>02:00 PM</span>
-                    <h4 style={{ fontSize: '1rem' }}>Jaipur Blue Pottery Master Artisan Workshop</h4>
-                    <p style={{ fontSize: '0.82rem', color: '#64748b' }}>Shape ground quartz clay plates with master artisans without a potters wheel.</p>
-                  </div>
-                  <div>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>06:30 PM</span>
-                    <h4 style={{ fontSize: '1rem' }}>Sam Sand Dunes Desert Eco-Camp & Stargazing</h4>
-                    <p style={{ fontSize: '0.82rem', color: '#64748b' }}>Swiss tents under Thar desert starlight with woodfire Dal Baati Churma feast.</p>
+              {generatedCircuit.map((dayPlan, idx) => (
+                <div key={idx} style={{ background: 'white', border: '1px solid #e2e8f0', borderRadius: 16, padding: '1.5rem', marginBottom: '1.25rem' }}>
+                  <h3 style={{ fontSize: '1.15rem', color: '#047857', marginBottom: '1rem' }}>
+                    {lang === 'hi' ? dayPlan.dayHi : dayPlan.dayEn}
+                  </h3>
+                  <div style={{ paddingLeft: '1rem', borderLeft: '2px solid #10b981' }}>
+                    {dayPlan.stops.map((stop, sIdx) => (
+                      <div key={sIdx} style={{ marginBottom: sIdx === dayPlan.stops.length - 1 ? 0 : '1rem' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>{stop.time}</span>
+                        <h4 style={{ fontSize: '1rem' }}>{stop.title}</h4>
+                        <p style={{ fontSize: '0.82rem', color: '#64748b' }}>{stop.desc}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </div>
+              ))}
             </div>
           )}
 
@@ -1433,6 +1669,10 @@
                     };
 
                     setPlaces(prev => [newPlace, ...prev]);
+                    try {
+                      const prevCustom = JSON.parse(localStorage.getItem('tm_custom_places') || '[]');
+                      localStorage.setItem('tm_custom_places', JSON.stringify([newPlace, ...prevCustom]));
+                    } catch(err) {}
                     setIsAddListingOpen(false);
 
                     try {
@@ -1451,14 +1691,11 @@
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                       <div className="form-row">
-                        <label>State</label>
+                        <label>State / UT</label>
                         <select name="region">
-                          <option value="Rajasthan">Rajasthan</option>
-                          <option value="Kerala">Kerala</option>
-                          <option value="Himachal Pradesh">Himachal Pradesh</option>
-                          <option value="Karnataka">Karnataka</option>
-                          <option value="Goa">Goa</option>
-                          <option value="Uttarakhand">Uttarakhand</option>
+                          {availableStates.map(st => (
+                            <option key={st} value={st}>{st}</option>
+                          ))}
                         </select>
                       </div>
                       <div className="form-row">
