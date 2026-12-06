@@ -70,6 +70,10 @@
       --gray-600: #475569;
       --gray-800: #1e293b;
       --gray-900: #0f172a;
+      --surface: #ffffff;
+      --header-bg: rgba(255, 255, 255, 0.96);
+      --hero-bg: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #9a3412 100%);
+      --hero-sub: #fed7aa;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -79,6 +83,78 @@
       --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.12);
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-display: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    /* Royal Indigo & Gold Theme */
+    [data-theme="royal"] {
+      --primary: #4338ca;
+      --primary-dark: #3730a3;
+      --primary-light: #6366f1;
+      --primary-subtle: #e0e7ff;
+      --saffron: #d97706;
+      --saffron-hover: #b45309;
+      --hero-bg: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #b45309 100%);
+      --hero-sub: #fde68a;
+    }
+
+    /* Heritage Teal & Terracotta Theme */
+    [data-theme="terracotta"] {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #14b8a6;
+      --primary-subtle: #ccfbf1;
+      --saffron: #ea580c;
+      --saffron-hover: #c2410c;
+      --gray-50: #fdfaf6;
+      --hero-bg: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #c2410c 100%);
+      --hero-sub: #ffedd5;
+    }
+
+    /* Midnight Dark Theme */
+    [data-theme="midnight"] {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-light: #34d399;
+      --primary-subtle: rgba(16, 185, 129, 0.18);
+      --saffron: #fb923c;
+      --saffron-hover: #f97316;
+      --gray-50: #0b1120;
+      --gray-100: #1e293b;
+      --gray-200: #334155;
+      --gray-300: #475569;
+      --gray-600: #94a3b8;
+      --gray-800: #e2e8f0;
+      --gray-900: #f8fafc;
+      --surface: #111827;
+      --header-bg: rgba(15, 23, 42, 0.94);
+      --hero-bg: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #7c2d12 100%);
+      --hero-sub: #fed7aa;
+    }
+
+    [data-theme="midnight"] .input-field input,
+    [data-theme="midnight"] .input-field select,
+    [data-theme="midnight"] .form-row input,
+    [data-theme="midnight"] .form-row select,
+    [data-theme="midnight"] .form-row textarea,
+    [data-theme="midnight"] .cat-chip {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    [data-theme="midnight"] .cat-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="midnight"] .dest-card,
+    [data-theme="midnight"] .search-container,
+    [data-theme="midnight"] .modal-window,
+    [data-theme="midnight"] .cart-slider,
+    [data-theme="midnight"] .mobile-bottom-bar {
+      background: var(--surface);
+      color: var(--gray-900);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -104,7 +180,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--gray-200);
       padding: 0.75rem 1rem;
@@ -309,7 +385,7 @@
 
     /* Hero Section */
     .hero-box {
-      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #9a3412 100%);
+      background: var(--hero-bg);
       color: white;
       padding: 2.75rem 1.25rem 4.5rem;
       text-align: center;
@@ -348,7 +424,7 @@
 
     .hero-desc {
       font-size: 0.98rem;
-      color: #fed7aa;
+      color: var(--hero-sub);
       max-width: 680px;
       margin: 0 auto 1.5rem;
     }
@@ -946,9 +1022,31 @@
       ]
     };
 
+    const themeOptions = [
+      { id: 'emerald', nameEn: 'Emerald', nameHi: 'हरा', swatch: '#059669' },
+      { id: 'royal', nameEn: 'Royal', nameHi: 'रॉयल', swatch: '#4338ca' },
+      { id: 'terracotta', nameEn: 'Terracotta', nameHi: 'टेराकोटा', swatch: '#ea580c' },
+      { id: 'midnight', nameEn: 'Dark', nameHi: 'डार्क', swatch: '#0f172a' }
+    ];
+
     function App() {
       const [lang, setLang] = useState('en');
       const t = i18n[lang];
+      const [theme, setTheme] = useState(() => {
+        try { return localStorage.getItem('tm_theme') || 'emerald'; } catch(e) { return 'emerald'; }
+      });
+
+      useEffect(() => {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('tm_theme', theme); } catch(e) {}
+      }, [theme]);
+
+      const cycleTheme = () => {
+        const idx = themeOptions.findIndex(opt => opt.id === theme);
+        const next = themeOptions[(idx + 1) % themeOptions.length];
+        setTheme(next.id);
+        showToast(lang === 'hi' ? `थीम बदली गई: ${next.nameHi}` : `Theme switched to ${next.nameEn}`);
+      };
 
       const [activeTab, setActiveTab] = useState('explore');
       const [places, setPlaces] = useState(() => {
@@ -1180,6 +1278,16 @@
 
             {/* HEADER ACTIONS */}
             <div className="header-actions">
+              {/* Theme & Color Switcher */}
+              <button
+                className="lang-toggle-btn"
+                onClick={cycleTheme}
+                title={lang === 'hi' ? 'थीम और रंग बदलें' : 'Switch Theme & Color'}
+              >
+                <span style={{ width: 11, height: 11, borderRadius: '50%', background: (themeOptions.find(o => o.id === theme) || themeOptions[0]).swatch, display: 'inline-block', border: '1px solid rgba(0,0,0,0.2)' }}></span>
+                <span>{lang === 'hi' ? (themeOptions.find(o => o.id === theme) || themeOptions[0]).nameHi : (themeOptions.find(o => o.id === theme) || themeOptions[0]).nameEn}</span>
+              </button>
+
               {/* Language Switcher */}
               <button className="lang-toggle-btn" onClick={() => setLang(l => l === 'en' ? 'hi' : 'en')} title="Toggle Language">
                 <i data-lucide="globe" style={{ width: 14, height: 14 }}></i>
